@@ -3,8 +3,9 @@
 import io, re, sys, pathlib
 html = io.open(pathlib.Path(__file__).resolve().parent.parent / "index.html", encoding="utf-8").read()
 css = html[html.index("<style>"):html.index("</style>")]
-root = re.search(r":root\{.*?\n\}", css, re.S).group(0)
-rest = css.replace(root, "")
+roots = re.findall(r":root(?:\[[^\]]*\])?\{.*?\n\}", css, re.S)  # blocos de tokens: tema cafe (:root) e concreto (:root[data-theme])
+rest = css
+for r in roots: rest = rest.replace(r, "")
 gated = re.search(r"@media \(hover:hover\) and \(pointer:fine\)\{.*?\n\}", rest, re.S)
 outside = rest.replace(gated.group(0), "") if gated else rest
 checks = [

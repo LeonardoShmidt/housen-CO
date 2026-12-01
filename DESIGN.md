@@ -6,9 +6,13 @@ Público: clientes que encontram a casa no Google, a maioria pelo celular. Sensa
 
 ## Cor e texto
 
-- **A paleta, a marca e os textos só mudam quando o dono pedir.** As cores vivem como tokens no `:root` de `index.html` (`--espresso`, `--roast`, `--cream`, `--crema`, `--caramel` e os derivados, como `--paper`, `--caramel-deep` e `--whatsapp`). As fontes são Archivo (títulos) e DM Sans (texto). Nunca escreva uma cor direto numa regra: use ou crie um token no `:root`.
-  Why: o trabalho pedido é de acabamento e movimento; cor, marca e texto são decisões do dono.
-  <!-- 2026-12-01: "Não mude cores, marca nem textos sem eu pedir: o foco é acabamento e movimento." Checagem: scripts/check-design.py -->
+- **O site tem dois temas: "concreto" (cinza, branco e preto, como o ambiente: parede de concreto e letreiro branco aceso), o padrão, e "cafe" (espresso, creme e caramelo).** O padrão fica em `TEMA_PADRAO`, no `<script>` do `<head>` de `index.html`; o visitante troca pelo botão redondo do topo e a escolha fica guardada no navegador. Os dois temas usam os mesmos nomes de token (`--espresso`, `--cream`, `--caramel`, `--btn`...): cada nome é um papel (fundo escuro, texto, destaque, botão principal), não uma cor. O tema "cafe" vive no `:root`; o "concreto" sobrescreve os mesmos tokens em `:root[data-theme="concreto"]`. Nunca escreva uma cor direto numa regra: use ou crie um token nos dois blocos.
+  Why: o dono pediu as cores do ambiente real e uma forma de trocar de tema.
+  <!-- 2026-12-01: "mude os temas e as cores para esse cinza branco e preto, lá no ambiente é assim deixe uma configuração para mudar de tema também". Checagem: scripts/check-design.py -->
+
+- **A marca e os textos só mudam quando o dono pedir.** As fontes são Archivo (títulos) e DM Sans (texto).
+  Why: o trabalho pedido é de acabamento e movimento; marca e texto são decisões do dono.
+  <!-- 2026-12-01: "Não mude cores, marca nem textos sem eu pedir: o foco é acabamento e movimento." -->
 
 ## Movimento
 
@@ -16,9 +20,13 @@ Público: clientes que encontram a casa no Google, a maioria pelo celular. Sensa
   Why: o dono rejeitou a versão com esses efeitos por estar poluída; ele quer o site "menos poluído, mais minimalista e moderno".
   <!-- 2026-11-30: "Consegue deixar igual ao primeiro, menos poluido, mais minimalista e moderno" / "seria somente igual ao segundo, mas adicionar algumas imagens somentes" -->
 
-- **Exceção: o selo redondo do topo ("COFFEE • WINE • WORK • JAGUARIÚNA"), girando devagar, é marca e fica.** Não remova numa limpeza de movimento. Ele para com movimento reduzido.
-  Why: o dono escolheu de volta a versão que tem o selo. *Inferido; o dono deixou a decisão comigo ("faça como achar melhor").*
-  <!-- 2026-12-01: escolha da versão 2 com o selo; confirmação delegada: "faça como achar melhor" -->
+- **Exceção: a ilustração do topo (notebook com o letreiro "Work here" e uma xícara de café dentro do selo "COFFEE • WINE • WORK • JAGUARIÚNA") tem um único movimento contínuo: o vapor da xícara sobe devagar (4,8s, três fios defasados).** O selo de texto fica parado. Não acrescente outro movimento contínuo, e não remova o vapor numa limpeza de movimento. Com movimento reduzido o vapor fica parado e visível.
+  Why: o dono pediu, no lugar do anel girando, "uma animação profissional e pouco exagerada, de um café referente a cafeteria de trabalho".
+  <!-- 2026-12-01: pedido do dono ao ver o anel girando; antes o selo girava (escolha da versão 2) -->
+
+- **A página abre parada: nada entra animado ao carregar.**
+  Why: o dono removeu a entrada animada do hero.
+  <!-- 2026-12-01: "Remover a entrada" -->
 
 - **Hover só existe dentro de `@media (hover:hover) and (pointer:fine)` e só muda cor ou opacidade, em até 150ms. Hover nunca move, aumenta ou levanta nada.**
   Why: no celular o hover "gruda" depois do toque; e efeito que move em algo visto toda hora deixa o site lento. Aprovado no diagnóstico com as skills do Emil Kowalski.
@@ -36,7 +44,7 @@ Público: clientes que encontram a casa no Google, a maioria pelo celular. Sensa
   Why: quem usa teclado repete a ação muitas vezes; animação ali parece atraso. Aprovado no diagnóstico.
   <!-- 2026-12-01: "Corrija tudo" -->
 
-- **Com `prefers-reduced-motion: reduce`, todo deslocamento some e a opacidade fica. O selo para de girar.**
+- **Com `prefers-reduced-motion: reduce`, todo deslocamento some e a opacidade fica. O vapor da xícara fica parado e a troca de tema não esmaece.**
   Why: o dono pediu para respeitar quem prefere menos animação.
   <!-- 2026-12-01: "Respeite quem prefere menos animação (prefers-reduced-motion)." -->
 
